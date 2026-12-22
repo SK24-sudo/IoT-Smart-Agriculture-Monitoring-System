@@ -1,0 +1,1095 @@
+[
+    {
+        "id": "f989f9d03c8f6c1f",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6363d51d17b992b2",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.emqx.io",
+        "port": 1883,
+        "clientid": "smart_agriculture_nodered_01",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "a73288924f569103",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false,
+        "allowDebugView": true
+    },
+    {
+        "id": "dc9ad906c8de005f",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "3abe0080e38ef50f",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "a73288924f569103",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "dc9ad906c8de005f",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "168e82ff4e894495",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "3abe0080e38ef50f",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "149b92831cd10577",
+        "type": "ui-page",
+        "name": "Smart Agriculture Monitoring",
+        "ui": "a73288924f569103",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "dc9ad906c8de005f",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "50d86bc174776025",
+        "type": "ui-group",
+        "name": "Live Sensor Readings",
+        "page": "149b92831cd10577",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0336fadc5677915c",
+        "type": "mqtt in",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "topic": "farm/node1/data",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "6363d51d17b992b2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 300,
+        "wires": [
+            [
+                "1de7779c1d04cd69",
+                "df6491e9ffad0d12"
+            ]
+        ]
+    },
+    {
+        "id": "1de7779c1d04cd69",
+        "type": "json",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 170,
+        "y": 360,
+        "wires": [
+            [
+                "d58b1642db91d13c"
+            ]
+        ]
+    },
+    {
+        "id": "d58b1642db91d13c",
+        "type": "debug",
+        "z": "f989f9d03c8f6c1f",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 180,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "75fae92d115c5e78",
+        "type": "ui-gauge",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "group": "168e82ff4e894495",
+        "order": 6,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "60",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 290,
+        "y": 760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "29230889c19045e4",
+        "type": "function",
+        "z": "f989f9d03c8f6c1f",
+        "name": "Process Sensor Data",
+        "func": "let data = msg.payload;\n\nreturn [\n    {payload: Number(data.temp)},\n    {payload: Number(data.hum)},\n    {payload: Number(data.soil)},\n    {payload: Number(data.light)},\n    {payload: Number(data.temp), topic: \"Temperature\"},\n    {payload: Number(data.soil), topic: \"Soil Moisture\"}\n];",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 200,
+        "y": 600,
+        "wires": [
+            [
+                "75fae92d115c5e78"
+            ],
+            [
+                "07745556d678e8e5"
+            ],
+            [
+                "096300fc2acfe765"
+            ],
+            [
+                "f910421439dfc110"
+            ],
+            [
+                "76faee5db194f363"
+            ],
+            [
+                "057246c5a9add15a"
+            ]
+        ]
+    },
+    {
+        "id": "07745556d678e8e5",
+        "type": "ui-gauge",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "group": "168e82ff4e894495",
+        "order": 9,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 280,
+        "y": 820,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "096300fc2acfe765",
+        "type": "ui-gauge",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "group": "168e82ff4e894495",
+        "order": 8,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Soil Moisture",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ADC",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "4095",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 290,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f910421439dfc110",
+        "type": "ui-gauge",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "group": "168e82ff4e894495",
+        "order": 7,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Light Intensity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ADC",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "4095",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 300,
+        "y": 940,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "df6491e9ffad0d12",
+        "type": "json",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 110,
+        "y": 500,
+        "wires": [
+            [
+                "29230889c19045e4",
+                "1b072020a7b49c50",
+                "b54182cc46c66dd5"
+            ]
+        ]
+    },
+    {
+        "id": "76faee5db194f363",
+        "type": "ui-chart",
+        "z": "f989f9d03c8f6c1f",
+        "group": "168e82ff4e894495",
+        "name": "",
+        "label": "Temperature History",
+        "order": 10,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 320,
+        "y": 1020,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "057246c5a9add15a",
+        "type": "ui-chart",
+        "z": "f989f9d03c8f6c1f",
+        "group": "168e82ff4e894495",
+        "name": "",
+        "label": "Soil Moisture History",
+        "order": 11,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 320,
+        "y": 1080,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "721345636d694ad3",
+        "type": "mqtt out",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "topic": "farm/node1/control",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6363d51d17b992b2",
+        "x": 350,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "45844b487b0ce5c7",
+        "type": "inject",
+        "z": "f989f9d03c8f6c1f",
+        "name": "Pump ON",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "x": 340,
+        "y": 1340,
+        "wires": [
+            [
+                "721345636d694ad3"
+            ]
+        ]
+    },
+    {
+        "id": "3a5c5a7dd74baf4e",
+        "type": "inject",
+        "z": "f989f9d03c8f6c1f",
+        "name": "Pump OFF",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "x": 344.3999938964844,
+        "y": 1418.199951171875,
+        "wires": [
+            [
+                "721345636d694ad3"
+            ]
+        ]
+    },
+    {
+        "id": "9b0c0cfbb652ae91",
+        "type": "inject",
+        "z": "f989f9d03c8f6c1f",
+        "name": "Automatic Mode",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "AUTO",
+        "payloadType": "str",
+        "x": 360,
+        "y": 1500,
+        "wires": [
+            [
+                "721345636d694ad3"
+            ]
+        ]
+    },
+    {
+        "id": "d8331bef7057f6d9",
+        "type": "ui-button",
+        "z": "f989f9d03c8f6c1f",
+        "group": "168e82ff4e894495",
+        "name": "PUMP ON",
+        "label": "PUMP ON",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 370,
+        "y": 1640,
+        "wires": [
+            [
+                "721345636d694ad3"
+            ]
+        ]
+    },
+    {
+        "id": "a0ecaa69069acc54",
+        "type": "ui-button",
+        "z": "f989f9d03c8f6c1f",
+        "group": "168e82ff4e894495",
+        "name": "PUMP OFF",
+        "label": "PUMP OFF",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 370,
+        "y": 1700,
+        "wires": [
+            [
+                "721345636d694ad3"
+            ]
+        ]
+    },
+    {
+        "id": "f13e636f1ad9bac2",
+        "type": "ui-button",
+        "z": "f989f9d03c8f6c1f",
+        "group": "168e82ff4e894495",
+        "name": "Automatic Mode",
+        "label": "AUTO MODE",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "AUTO",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 380,
+        "y": 1760,
+        "wires": [
+            [
+                "721345636d694ad3"
+            ]
+        ]
+    },
+    {
+        "id": "7608c3295584c7f3",
+        "type": "mqtt in",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "topic": "farm/node1/status",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "6363d51d17b992b2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 330,
+        "y": 1880,
+        "wires": [
+            [
+                "d5c13d625b33b14f",
+                "a98f78ef49b04947"
+            ]
+        ]
+    },
+    {
+        "id": "d5c13d625b33b14f",
+        "type": "debug",
+        "z": "f989f9d03c8f6c1f",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 1960,
+        "wires": []
+    },
+    {
+        "id": "a98f78ef49b04947",
+        "type": "ui-text",
+        "z": "f989f9d03c8f6c1f",
+        "group": "168e82ff4e894495",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Live Pump Status",
+        "label": "Pump Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 390,
+        "y": 2060,
+        "wires": []
+    },
+    {
+        "id": "1b072020a7b49c50",
+        "type": "function",
+        "z": "f989f9d03c8f6c1f",
+        "name": "Smart Irrigation Automation",
+        "func": "let data = msg.payload;\n\nlet soil = Number(data.soil);\nlet light = Number(data.light);\n\nlet rainExpected = flow.get(\"rainExpected\") || false;\n\nif (!Number.isFinite(soil) || !Number.isFinite(light)) {\n    return null;\n}\n\nif (soil < 1500 && light > 500 && !rainExpected) {\n    return { payload: \"ON\" };\n} else {\n    return { payload: \"OFF\" };\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 400,
+        "wires": [
+            [
+                "721345636d694ad3"
+            ]
+        ]
+    },
+    {
+        "id": "b1648270c5141363",
+        "type": "inject",
+        "z": "f989f9d03c8f6c1f",
+        "name": "Fetch Weather",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "15",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 380,
+        "y": 2400,
+        "wires": [
+            [
+                "72ff0db259e10a11"
+            ]
+        ]
+    },
+    {
+        "id": "72ff0db259e10a11",
+        "type": "http request",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=15.4909&longitude=73.8278&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FKolkata",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 390,
+        "y": 2480,
+        "wires": [
+            [
+                "9d26fe91bf595c4a"
+            ]
+        ]
+    },
+    {
+        "id": "9d26fe91bf595c4a",
+        "type": "json",
+        "z": "f989f9d03c8f6c1f",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 430,
+        "y": 2560,
+        "wires": [
+            [
+                "0858d852b751fc6c"
+            ]
+        ]
+    },
+    {
+        "id": "0858d852b751fc6c",
+        "type": "function",
+        "z": "f989f9d03c8f6c1f",
+        "name": "Weather Check",
+        "func": "let times = msg.payload.hourly.time;\nlet probabilities = msg.payload.hourly.precipitation_probability;\n\n// Check the next 6 hours\nlet nextHours = probabilities.slice(0, 6);\nlet maxRainProbability = Math.max(...nextHours);\n\nlet rainExpected = maxRainProbability >= 50;\n\nflow.set(\"rainExpected\", rainExpected);\n\nnode.status({\n    fill: rainExpected ? \"blue\" : \"green\",\n    shape: \"dot\",\n    text: \"Rain probability: \" + maxRainProbability + \"%\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 2620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b54182cc46c66dd5",
+        "type": "function",
+        "z": "f989f9d03c8f6c1f",
+        "name": "Soil Moisture Alert",
+        "func": "let soil = Number(msg.payload.soil);\n\nif (soil < 1200) {\n    return {\n        payload: \"⚠️ WARNING: Soil moisture is critically low! Current reading: \" + soil\n    };\n}\n\nreturn {\n    payload: \"Normal: Soil moisture level is sufficient. Current reading: \" + soil\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 260,
+        "wires": [
+            [
+                "05a0932dbcee65d4",
+                "b63a7c869a30355a"
+            ]
+        ]
+    },
+    {
+        "id": "05a0932dbcee65d4",
+        "type": "debug",
+        "z": "f989f9d03c8f6c1f",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "b63a7c869a30355a",
+        "type": "ui-text",
+        "z": "f989f9d03c8f6c1f",
+        "group": "168e82ff4e894495",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Soil Moisture Alert",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 950,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "fa827e9bb7f07a6b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.40.1"
+        }
+    }
+]
